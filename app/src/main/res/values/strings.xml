@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Swiminator Bot</string>
+    <string name="accessibility_desc">Allows Swiminator Bot to tap BET NOW buttons and enter bet amounts automatically.</string>
+</resources>
