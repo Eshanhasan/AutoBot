@@ -512,14 +512,12 @@ class BotForegroundService : Service() {
             val dir = getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS) ?: filesDir
             val file = File(dir, "trades_log.csv")
             if (!file.exists()) {
-                file.writeText("timestamp,round,step,total_bet,allocations,result,net_profit,mode
-")
+                file.appendText("timestamp,round,step,total_bet,allocations,result,net_profit,mode" + System.lineSeparator())
             }
             val ts = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
             val allocStr = allocs.joinToString("+") { it.toInt().toString() }
             val mode = if (dryRun) "DRY_RUN" else "LIVE"
-            file.appendText("$ts,$round,$step,$bet,$allocStr,$result,$net,$mode
-")
+            file.appendText("$ts,$round,$step,$bet,$allocStr,$result,$net,$mode" + System.lineSeparator())
         } catch (_: Exception) {
         }
     }
